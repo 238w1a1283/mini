@@ -1,3 +1,5 @@
+from pyexpat import model
+
 import torch
 import torch.nn as nn
 from torch.utils.data import DataLoader, TensorDataset
@@ -96,7 +98,20 @@ def train_model(X, y):
 
     print("\nTest Accuracy:", acc)
     print("Test F1 Score:", f1)
+    
+    import os
 
+    print("\n========== SAVE MODEL ==========")
+
+    save_folder = "saved_models"
+    os.makedirs(save_folder, exist_ok=True)
+
+    save_path = os.path.join(save_folder, "cnn_bilstm_augmented.pth")
+
+    torch.save(model.state_dict(), save_path)
+
+    print("Model Saved Successfully!")
+    print("Saved at:", save_path)
     print("\nClassification Report:")
     print(classification_report(y_true, preds))
 

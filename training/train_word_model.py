@@ -122,6 +122,8 @@ def train_model(X, y):
     print("\nTest Accuracy:", acc)
     print("Test F1 Score:", f1)
 
+   
+
     print("\nClassification Report:")
     print(classification_report(y_true, preds))
 
