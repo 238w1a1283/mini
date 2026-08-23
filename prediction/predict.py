@@ -80,7 +80,10 @@ class Predictor:
 
     def predict_windows(self, windows):
         """
-        Predict all windows together (Batch Prediction)
+        Predict all EEG windows together.
+
+        Returns:
+            List of (word, confidence) tuples
         """
 
         windows = np.asarray(
@@ -108,7 +111,10 @@ class Predictor:
 
         results = []
 
-        for pred, prob in zip(predictions, probabilities):
+        for pred, prob in zip(
+            predictions,
+            probabilities
+        ):
 
             word = CLASSES[pred.item()]
 
